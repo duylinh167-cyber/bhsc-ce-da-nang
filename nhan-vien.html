@@ -6,6 +6,16 @@
 <meta name="robots" content="noindex">
 <title>Bảng chỉ số Đà Nẵng - BHSC CE</title>
 <style>html,body{margin:0;height:100%;overflow:hidden;background:#EDF4FC}iframe{position:fixed;top:0;left:0;width:100%;height:100%;border:0}</style>
+<script>
+// Nhớ tên nhân viên đã chọn trên máy này
+window.addEventListener('message', function (e) {
+  if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !e.data) return;
+  try {
+    if (typeof e.data.dnTen === 'string') localStorage.setItem('dn_ten', e.data.dnTen.slice(0, 40));
+    if (e.data.dnHoi) e.source.postMessage({ dnTen: localStorage.getItem('dn_ten') || '' }, e.origin);
+  } catch (x) {}
+});
+</script>
 </head>
 <body>
 <iframe credentialless title="Bảng chỉ số Đà Nẵng" allow="geolocation; camera; clipboard-write" src="https://script.google.com/macros/s/AKfycbz5BHYQZT24JDcOxaPD_TMXgsqx-1yS-accjx4ka_v7UFCTKiVvlStsWOcJCUVbU0g/exec"></iframe>
